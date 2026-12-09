@@ -88,8 +88,8 @@ def main():
         lines.append(f"\nFull report: {PAGE_URL}")
     msg = "\n".join(lines)[:4000]
         r = requests.post(f"https://api.telegram.org/bot{BOT}/sendMessage", data={"chat_id": CHAT, "text": msg, "disable_web_page_preview": True}, timeout=30)
-    print(r.status_code, r.text[:300])
-    r.raise_for_status()
+        print(r.status_code, r.text[:300])
+        r.raise_for_status()
 
     rows = "".join(
         f"<tr><td>{html.escape(i['cat'])}</td><td><a href='{html.escape(i['url'])}'>{html.escape(i['title'])}</a></td><td>{html.escape(i['price'])}</td></tr>"
