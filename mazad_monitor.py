@@ -12,8 +12,8 @@ def fetch_text():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(locale='ar-OM')
-        page.goto(URL, wait_until='networkidle', timeout=60000)
-        page.wait_for_timeout(5000)
+        page.goto(URL, wait_until='domcontentloaded', timeout=90000)
+        page.wait_for_timeout(15000)
         for _ in range(8):
             page.mouse.wheel(0, 4000)
             page.wait_for_timeout(1000)
